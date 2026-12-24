@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz di cultura generale</title>
+<meta name="claude:search" content="Quiz di cultura generale da giocare al telefono a tavola. Ogni giocatore inserisce il nome, risponde a 10 domande a scelta multipla con una curiosità dopo ogni risposta e alla fine vede punteggio e tempo. Grafica festosa verde, rosso e oro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3d2e,#08241b);--card:light-dark(#fffaf0,#14322a);--ink:light-dark(#1d1d1b,#f4efe4);--on:#fff;--red:#e23b3b;--gold:#f2c14e;--ok:#2f9e5b;--soft:light-dark(#ece3d0,#24463b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--on);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px #0005}
+.big{display:block;width:100%;min-height:54px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{text-align:center;padding:18px 0 22px}
+.hero svg{width:min(230px,60vw);height:auto}
+.hero h1{font-size:clamp(36px,10vw,50px);color:#fff;margin-top:8px}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:8px auto 0;max-width:30em;color:#d9eadf}
+label{display:block;font-weight:800;margin-bottom:8px}
+input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--ink);padding:10px 14px;font-size:18px;margin-bottom:14px}
+.rules{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.rules li{padding:4px 0}
+</style>
+<main class="wrap">
+<section id="start">
+<div class="hero">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<path d="M120 8 L128 26 L148 26 L132 38 L138 58 L120 46 L102 58 L108 38 L92 26 L112 26Z" fill="#f2c14e"/>
+<path d="M120 50 L70 110 H95 L55 145 H185 L145 110 H170Z" fill="#2f9e5b"/>
+<circle cx="98" cy="102" r="6" fill="#e23b3b"/><circle cx="140" cy="92" r="6" fill="#f2c14e"/><circle cx="118" cy="125" r="6" fill="#fff"/><circle cx="160" cy="132" r="6" fill="#e23b3b"/><circle cx="80" cy="134" r="6" fill="#f2c14e"/>
+<rect x="18" y="108" width="34" height="34" rx="4" fill="#e23b3b"/><rect x="32" y="108" width="6" height="34" fill="#f2c14e"/><rect x="18" y="121" width="34" height="6" fill="#f2c14e"/>
+<rect x="190" y="116" width="30" height="26" rx="4" fill="#f2c14e"/><rect x="202" y="116" width="6" height="26" fill="#e23b3b"/>
+</svg>
+<h1>Quiz di <span>cultura generale</span></h1>
+<p>10 domande per scoprire chi a tavola ne sa di più. Dopo ogni risposta c'è una curiosità.</p>
+</div>
+<form class="card" id="f">
+<label for="nome">Come ti chiami?</label>
+<input id="nome" autocomplete="off" maxlength="20" placeholder="Il tuo nome" required>
+<button class="big" type="submit">Inizia il quiz</button>
+<ul class="rules">
+<li>Un punto per ogni risposta giusta.</li>
+<li>A pari punti vince chi è stato più veloce.</li>
+<li>Niente suggerimenti dai vicini di tavolo!</li>
+</ul>
+</form>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#d9eadf;margin-bottom:10px;gap:10px}
+.bar{height:8px;background:#ffffff26;border-radius:9px;margin-bottom:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.q{font-size:clamp(24px,6.5vw,32px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;border-radius:14px;padding:12px 16px;background:var(--soft);color:var(--ink);font-weight:700;font-size:17px;transition:background .2s,transform .1s}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:var(--ok);color:#fff}
+.opt.no{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.verdict{margin:16px 0 12px;font-weight:800;font-size:19px;min-height:1.5em}
+#next{display:none}
+.fact{margin:-6px 0 14px;font-size:15px;opacity:.8}
+.fact:empty{display:none}
+.home{display:inline-block;margin-top:14px;color:inherit;font-weight:700}
+</style>
+<section id="game" hidden>
+<div class="top"><span id="who"></span><span id="pos"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="card">
+<h2 class="q" id="q"></h2>
+<div class="opts" id="opts"></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<p class="fact" id="fact"></p>
+<button class="big" id="next" type="button">Avanti</button>
+</div>
+</section>
+
+<style>
+.res{text-align:center}
+.res .score{font-family:"Lilita One",system-ui,sans-serif;font-size:clamp(72px,22vw,110px);line-height:1;color:var(--red);margin:10px 0 0}
+.res .of{font-weight:800;font-size:20px}
+.res .time{margin:6px 0 14px;color:inherit;opacity:.75}
+.title{display:inline-block;background:var(--gold);color:#1d1d1b;border-radius:99px;padding:6px 16px;font-weight:800;margin-bottom:16px}
+.list{text-align:left;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.list li{padding:8px 0;border-top:1px solid var(--soft)}
+.list b{display:block}
+.list .w{color:var(--red)}
+.again{background:transparent;color:inherit;border:2px solid var(--soft);margin-top:14px}
+</style>
+<section id="end" hidden>
+<div class="hero" style="padding-bottom:12px"><h1>Fine! <span id="endname"></span></h1></div>
+<div class="card res">
+<p class="score" id="score"></p>
+<p class="of">risposte giuste su <span id="tot"></span></p>
+<p class="time" id="time"></p>
+<span class="title" id="badge"></span>
+<p>Mostra il telefono al tavolo per la classifica!</p>
+<details><summary><b>Rivedi le risposte</b></summary><ul class="list" id="review"></ul></details>
+<button class="big again" id="again" type="button">Gioca di nuovo</button>
+<a class="home" href="index.html">← Torna ai giochi</a>
+</div>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+[
+"Quale paese regala ogni anno a Londra l'albero di Natale di Trafalgar Square?",
+"Norvegia",
+[
+"Svezia",
+"Finlandia",
+"Il Polo Nord, con corriere espresso"
+],
+"Lo fa dal 1947, per ringraziare il Regno Unito dell'aiuto nella Seconda guerra mondiale."
+],
+[
+"Qual è il fiume più lungo d'Italia?",
+"Po",
+[
+"Tevere",
+"Adige",
+"Il sugo della nonna la domenica"
+],
+"Il Po è lungo circa 652 km."
+],
+[
+"Quante stelle ci sono sulla bandiera dell'Unione Europea?",
+"12",
+[
+"27",
+"15",
+"Dipende dalla recensione su TripAdvisor"
+],
+"Il 12 è un simbolo di unità e completezza, non il numero dei Paesi."
+],
+[
+"Chi ha affrescato la volta della Cappella Sistina?",
+"Michelangelo",
+[
+"Raffaello",
+"Leonardo",
+"L'imbianchino dello zio"
+],
+"Ci ha lavorato dal 1508 al 1512, in gran parte da solo."
+],
+[
+"Qual è la capitale dell'Australia?",
+"Canberra",
+[
+"Sydney",
+"Melbourne",
+"Canguropoli"
+],
+"Fu scelta come compromesso tra Sydney e Melbourne, che non riuscivano a mettersi d'accordo."
+],
+[
+"Qual è il pianeta più vicino al Sole?",
+"Mercurio",
+[
+"Venere",
+"Marte",
+"Il pianeta di chi si siede vicino al camino"
+],
+"Mercurio è anche il pianeta più piccolo del Sistema solare."
+],
+[
+"In quale città si trova la Mole Antonelliana?",
+"Torino",
+[
+"Genova",
+"Bologna",
+"Milano, dietro al Duomo"
+],
+"Oggi ospita il Museo Nazionale del Cinema."
+],
+[
+"Quale elemento chimico ha il simbolo Au?",
+"Oro",
+[
+"Argento",
+"Alluminio",
+"Aulin"
+],
+"Viene dal latino aurum."
+],
+[
+"In che anno è stato presentato il primo iPhone?",
+"2007",
+[
+"2005",
+"2010",
+"1999, insieme al Nokia 3310"
+],
+"Lo presentò Steve Jobs a gennaio 2007."
+],
+[
+"Quanti giocatori ha in campo una squadra di pallavolo?",
+"6",
+[
+"5",
+"7",
+"11, se gioca lo zio"
+],
+"Sei per squadra, e il libero non può attaccare sopra la rete."
+]
+];
+const YES=["Esatto!", "Che cervello!", "Giusto!", "Promosso!", "Bravissimo!"];
+const NOPE=["Eh no…", "Ritenta, sarai più fortunato.", "Ahia.", "Bocciato!", "Quasi… ma no."];
+const BADGE=["Genio di Natale", "Enciclopedia ambulante", "Cultura da quiz serale", "Studia di più l'anno prossimo", "Ripetente"];
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={};
+function fresh(name){return{phase:"game",name,i:0,score:0,picks:[],orders:Q.map(q=>shuffle([q[1],...q[2]])),t0:Date.now(),t1:0,answered:false}}
+function show(id){for(const s of["start","game","end"])$(s).hidden=s!==id;scrollTo(0,0)}
+function renderQ(){
+ const q=Q[S.i],ord=S.orders[S.i];
+ $("who").textContent=S.name+" · "+S.score+" punti";
+ $("pos").textContent="Domanda "+(S.i+1)+" di "+Q.length;
+ $("prog").style.width=(S.i/Q.length*100)+"%";
+ $("q").textContent=q[0];
+ $("opts").innerHTML=ord.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("");
+ $("verdict").textContent="";$("fact").textContent="";$("next").style.display="none";
+ if(S.answered)mark(S.picks[S.i]);
+}
+function mark(pick){
+ const q=Q[S.i];
+ for(const b of $("opts").children){b.disabled=true;const t=S.orders[S.i][b.dataset.k];if(t===q[1])b.classList.add("ok");else if(t===pick)b.classList.add("no")}
+ const ok=pick===q[1];
+ $("verdict").textContent=(ok?YES:NOPE)[S.i%5]+(ok?"":" Era: "+q[1]);
+ $("fact").textContent=q[3]||"";
+ $("next").textContent=S.i===Q.length-1?"Vedi il risultato":"Avanti";
+ $("next").style.display="block";
+}
+function badge(s){const p=s/Q.length;return p===1?BADGE[0]:p>=.75?BADGE[1]:p>=.5?BADGE[2]:p>=.25?BADGE[3]:BADGE[4]}
+function renderEnd(){
+ const secs=Math.round((S.t1-S.t0)/1000);
+ $("endname").textContent=S.name;$("score").textContent=S.score;$("tot").textContent=Q.length;
+ $("time").textContent="Tempo: "+Math.floor(secs/60)+" min "+(secs%60)+" s";
+ $("badge").textContent=badge(S.score);
+ $("review").innerHTML=Q.map((q,i)=>{const ok=S.picks[i]===q[1];return`<li><b>${i+1}. ${esc(q[0])}</b>${ok?"✓ ":`<span class="w">✗ ${esc(S.picks[i]??"—")}</span><br>`}${ok?"":"Giusta: "}${esc(q[1])}</li>`}).join("");
+}
+function render(){if(S.phase==="game"){show("game");renderQ()}else if(S.phase==="end"){show("end");renderEnd()}else show("start")}
+$("f").addEventListener("submit",e=>{e.preventDefault();const n=$("nome").value.trim();if(!n)return;S=fresh(n);render()});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||S.answered)return;const pick=S.orders[S.i][b.dataset.k];S.picks[S.i]=pick;S.answered=true;if(pick===Q[S.i][1])S.score++;$("who").textContent=S.name+" · "+S.score+" punti";mark(pick)});
+$("next").addEventListener("click",()=>{S.answered=false;if(S.i<Q.length-1){S.i++;renderQ();scrollTo(0,0)}else{S.t1=Date.now();S.phase="end";render()}});
+$("again").addEventListener("click",()=>{S={phase:"start"};$("nome").value="";render()});
+const start=d=>{if(d&&d.phase)S=d;else S={phase:"start"};render()};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
