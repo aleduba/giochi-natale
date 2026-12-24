@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz di cultura generale</title>
-<meta name="claude:search" content="Quiz di cultura generale da giocare al telefono a tavola. Ogni giocatore inserisce il nome, risponde a 10 domande a scelta multipla con una curiosità dopo ogni risposta e alla fine vede punteggio e tempo. Grafica festosa verde, rosso e oro.">
+<meta name="claude:search" content="Quiz di cultura generale da giocare al telefono a tavola. Ogni giocatore inserisce il nome, risponde a 16 domande a scelta multipla, anche sulla musica italiana, con una curiosità dopo ogni risposta e alla fine vede punteggio e tempo. Grafica festosa verde, rosso e oro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--soft)
 <rect x="190" y="116" width="30" height="26" rx="4" fill="#f2c14e"/><rect x="202" y="116" width="6" height="26" fill="#e23b3b"/>
 </svg>
 <h1>Quiz di <span>cultura generale</span></h1>
-<p>10 domande per scoprire chi a tavola ne sa di più. Dopo ogni risposta c'è una curiosità.</p>
+<p>16 domande, anche sulla musica, per scoprire chi a tavola ne sa di più. Dopo ogni risposta c'è una curiosità.</p>
 </div>
 <form class="card" id="f">
 <label for="nome">Come ti chiami?</label>
@@ -129,6 +129,16 @@ const Q=[
 "Lo fa dal 1947, per ringraziare il Regno Unito dell'aiuto nella Seconda guerra mondiale."
 ],
 [
+"Che lavoro faceva Giusy Ferreri prima di diventare famosa con X Factor?",
+"La cassiera all'Esselunga",
+[
+"La parrucchiera",
+"La maestra d'asilo",
+"La corista di Al Bano"
+],
+"Ha lavorato part-time per circa dieci anni in un supermercato di Corbetta, vicino a Milano."
+],
+[
 "Qual è il fiume più lungo d'Italia?",
 "Po",
 [
@@ -137,6 +147,16 @@ const Q=[
 "Il sugo della nonna la domenica"
 ],
 "Il Po è lungo circa 652 km."
+],
+[
+"Come si intitola davvero la canzone che tutti chiamano \"Volare\"?",
+"Nel blu dipinto di blu",
+[
+"Volare oh oh",
+"Il cielo in una stanza",
+"Cantare, oh oh oh oh"
+],
+"È di Domenico Modugno e vinse Sanremo nel 1958."
 ],
 [
 "Quante stelle ci sono sulla bandiera dell'Unione Europea?",
@@ -149,6 +169,16 @@ const Q=[
 "Il 12 è un simbolo di unità e completezza, non il numero dei Paesi."
 ],
 [
+"Con quale canzone i Måneskin hanno vinto l'Eurovision nel 2021?",
+"Zitti e buoni",
+[
+"Beggin'",
+"Coraline",
+"Jingle Bells, versione rock"
+],
+"Beggin' è la loro cover più famosa, ma all'Eurovision hanno portato Zitti e buoni."
+],
+[
 "Chi ha affrescato la volta della Cappella Sistina?",
 "Michelangelo",
 [
@@ -157,6 +187,16 @@ const Q=[
 "L'imbianchino dello zio"
 ],
 "Ci ha lavorato dal 1508 al 1512, in gran parte da solo."
+],
+[
+"Quale cantante è soprannominato \"il Blasco\"?",
+"Vasco Rossi",
+[
+"Ligabue",
+"Zucchero",
+"Gianni Morandi"
+],
+"Nel 2017 al Modena Park ha cantato davanti a circa 220 mila persone."
 ],
 [
 "Qual è la capitale dell'Australia?",
@@ -179,6 +219,16 @@ const Q=[
 "Mercurio è anche il pianeta più piccolo del Sistema solare."
 ],
 [
+"Chi ha vinto il Festival di Sanremo 2024?",
+"Angelina Mango",
+[
+"Geolier",
+"Annalisa",
+"Lo zio, sotto la doccia"
+],
+"Ha vinto con La noia; Geolier è arrivato secondo."
+],
+[
 "In quale città si trova la Mole Antonelliana?",
 "Torino",
 [
@@ -197,6 +247,16 @@ const Q=[
 "Aulin"
 ],
 "Viene dal latino aurum."
+],
+[
+"Chi canta \"L'italiano\"?",
+"Toto Cutugno",
+[
+"Al Bano",
+"Pupo",
+"Umberto Tozzi"
+],
+"È del 1983 ed è una delle canzoni italiane più conosciute al mondo."
 ],
 [
 "In che anno è stato presentato il primo iPhone?",
