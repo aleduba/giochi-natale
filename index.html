@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giochi del pranzo di Natale</title>
-<meta name="claude:search" content="Pagina iniziale con tre giochi da telefono per il pranzo di Natale in famiglia: un quiz sulla famiglia, un gioco in cui bisogna rispondere sbagliato e un quiz di cultura generale. Grafica festosa verde, rosso e oro.">
+<meta name="claude:search" content="Pagina iniziale con tre giochi da telefono per il pranzo di Natale in famiglia: un quiz sulla famiglia, un gioco in cui bisogna rispondere sbagliato e un quiz di cultura generale. Il secondo e il terzo gioco si sbloccano con una parola segreta. Grafica festosa verde, rosso e oro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,20 +15,47 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:#fff;font:17px/1.5 Nu
 h1{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:clamp(38px,11vw,54px);line-height:1.05;margin:0 0 8px;text-align:center}
 h1 span{color:var(--gold)}
 .sub{text-align:center;color:#d9eadf;margin:0 0 24px}
-a.g{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-decoration:none;color:#1d1d1b;background:#fffaf0;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
+.g{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-decoration:none;color:#1d1d1b;background:#fffaf0;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #0004}
 a.g:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .n{grid-row:span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Lilita One",system-ui,sans-serif;font-size:26px;color:#fff}
-a.g b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:24px;line-height:1.1}
-a.g small{font-size:15px;opacity:.75}
+.g b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:24px;line-height:1.1}
+.g small{font-size:15px;opacity:.75}
+.locked{background:#ffffff14;color:#fff;box-shadow:none;border:2px dashed #ffffff40}
+.locked .n{background:#ffffff26!important}
+.locked form{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}
+.locked input{flex:1;min-height:48px;border-radius:12px;border:0;padding:8px 12px;font:inherit;font-size:16px}
+.locked button{min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1d1d1b;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+.err{grid-column:1/-1;color:#ffb4a8;font-size:15px;margin:4px 0 0;min-height:1.2em}
 </style>
 </head>
 <body>
 <main class="wrap">
 <h1>Giochi del <span>pranzo di Natale</span></h1>
-<p class="sub">Un gioco tra una portata e l'altra. Aprite quello che vi dice Alessia!</p>
-<a class="g" href="famiglia.html"><span class="n" style="background:#e23b3b">1</span><b>Quanto conosci la famiglia?</b><small>22 domande su di noi</small></a>
-<a class="g" href="contrario.html"><span class="n" style="background:#0f3d2e">2</span><b>Rispondi sbagliato!</b><small>20 domande, 5 minuti, chi sbaglia ricomincia</small></a>
-<a class="g" href="cultura.html"><span class="n" style="background:#c8961e">3</span><b>Quiz di cultura generale</b><small>16 domande, anche sulla musica</small></a>
+<p class="sub">Un gioco tra una portata e l'altra. I prossimi si sbloccano quando lo dice Alessia!</p>
+<div id="list"></div>
 </main>
+<script>
+{
+const G=[
+{f:"famiglia.html",t:"Quanto conosci la famiglia?",d:"22 domande su di noi",c:"#e23b3b"},
+{f:"contrario.html",t:"Rispondi sbagliato!",d:"20 domande, 5 minuti, chi sbaglia ricomincia",c:"#0f3d2e",k:"PANDORO"},
+{f:"cultura.html",t:"Quiz di cultura generale",d:"16 domande con curiosità",c:"#c8961e",k:"TOMBOLA"}
+];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=k=>{try{localStorage.setItem(k,"1")}catch(e){}};
+const open=new Set();
+function draw(){
+ document.getElementById("list").innerHTML=G.map((g,i)=>{
+  const ok=!g.k||open.has(i)||get("gioco"+i);
+  if(ok)return `<a class="g" href="${g.f}"><span class="n" style="background:${g.c}">${i+1}</span><b>${g.t}</b><small>${g.d}</small></a>`;
+  return `<div class="g locked"><span class="n">?</span><b>Gioco ${i+1}</b><small>Ancora segreto</small><form data-i="${i}"><input aria-label="Parola segreta per il gioco ${i+1}" placeholder="Parola segreta" autocomplete="off" autocapitalize="characters"><button>Sblocca</button></form><p class="err" id="e${i}"></p></div>`;
+ }).join("");
+}
+document.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target,i=+f.dataset.i,v=f.querySelector("input").value.trim().toUpperCase();
+ if(v===G[i].k){open.add(i);put("gioco"+i);draw()}else document.getElementById("e"+i).textContent="Parola sbagliata, chiedi ad Alessia!";
+});
+draw();
+}
+</script>
 </body>
 </html>
