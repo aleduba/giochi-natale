@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rispondi sbagliato!</title>
-<meta name="claude:search" content="Gioco natalizio da telefono in cui bisogna scegliere la risposta sbagliata tra due opzioni, contro un timer di due minuti. Chi sbaglia ricomincia dalla prima domanda e vince chi arriva più avanti. Simile al gioco finale di un quiz televisivo, con grafica rossa, verde e oro.">
+<meta name="claude:search" content="Gioco natalizio da telefono in cui bisogna scegliere la risposta sbagliata tra due opzioni, contro un timer di cinque minuti. Chi sbaglia ricomincia dalla prima domanda e vince chi arriva più avanti. Simile al gioco finale di un quiz televisivo, con grafica rossa, verde e oro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--soft)
 <input id="nome" autocomplete="off" maxlength="20" placeholder="Il tuo nome" required>
 <button class="big" type="submit">Via! Parte il tempo</button>
 <ul class="rules">
-<li>Hai <b>2 minuti</b> per 20 domande.</li>
+<li>Hai <b>5 minuti</b> per 20 domande.</li>
 <li>Se scegli la risposta giusta… hai sbagliato, e <b>ricominci dalla prima</b>.</li>
 <li>Vince chi arriva più avanti. Se arrivate in fondo, vince il più veloce.</li>
 </ul>
@@ -74,7 +74,7 @@ input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--soft)
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 </style>
 <section id="game" hidden>
-<div class="top"><span id="who"></span><span class="clock" id="clock">2:00</span></div>
+<div class="top"><span id="who"></span><span class="clock" id="clock">5:00</span></div>
 <div class="steps" id="steps"></div>
 <div class="card" id="gcard">
 <p style="margin:0 0 6px;font-weight:800;opacity:.7" id="pos"></p>
@@ -132,7 +132,7 @@ const Q=[
 ["Chi canta \"All I Want for Christmas Is You\"?","Mariah Carey","Whitney Houston"],
 ["Quante caselle ha il classico calendario dell'Avvento?","24","31"]
 ];
-const TIME=120;
+const TIME=300;
 const $=i=>document.getElementById(i);
 let S={},tick=null;
 const left=()=>Math.max(0,TIME-Math.floor((Date.now()-S.t0)/1000));
