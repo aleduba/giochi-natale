@@ -45,14 +45,14 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=k=>{
 const open=new Set();
 function draw(){
  document.getElementById("list").innerHTML=G.map((g,i)=>{
-  const ok=!g.k||open.has(i)||get("gioco"+i);
+  const ok=!g.k||open.has(i)||get("natale25_g"+i);
   if(ok)return `<a class="g" href="${g.f}"><span class="n" style="background:${g.c}">${i+1}</span><b>${g.t}</b><small>${g.d}</small></a>`;
   return `<div class="g locked"><span class="n">?</span><b>Gioco ${i+1}</b><small>Ancora segreto</small><form data-i="${i}"><input aria-label="Parola segreta per il gioco ${i+1}" placeholder="Parola segreta" autocomplete="off" autocapitalize="characters"><button>Sblocca</button></form><p class="err" id="e${i}"></p></div>`;
  }).join("");
 }
 document.addEventListener("submit",e=>{
  e.preventDefault();const f=e.target,i=+f.dataset.i,v=f.querySelector("input").value.trim().toUpperCase();
- if(v===G[i].k){open.add(i);put("gioco"+i);draw()}else document.getElementById("e"+i).textContent="Parola sbagliata, chiedi ad Alessia!";
+ if(v===G[i].k){open.add(i);put("natale25_g"+i);draw()}else document.getElementById("e"+i).textContent="Parola sbagliata, chiedi ad Alessia!";
 });
 draw();
 }
